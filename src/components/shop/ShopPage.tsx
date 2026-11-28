@@ -11,6 +11,41 @@ import "./ShopPage.css";
 
 const ITEMS_PER_PAGE = 24;
 
+function readShopUrlState() {
+  if (typeof window === "undefined") {
+    return { category: null as string | null, page: 1 };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get("category");
+  const matched = cat
+    ? CATEGORIES.find((c) => c.toLowerCase() === cat.trim().toLowerCase())
+    : undefined;
+  const rawPage = Number(params.get("page"));
+  const page =
+    Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  return { category: matched ?? null, page };
+}
+
+function writeShopUrlState(category: string, page: number) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (category && category !== "All Jewellery") {
+    url.searchParams.set("category", category);
+  } else {
+    url.searchParams.delete("category");
+  }
+  if (page > 1) {
+    url.searchParams.set("page", String(page));
+  } else {
+    url.searchParams.delete("page");
+  }
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== current) {
+    window.history.replaceState(window.history.state, "", next);
+  }
+}
+
 export default function ShopPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -23,6 +58,28 @@ export default function ShopPage() {
   const [sortBy, setSortBy] = useState<string>("featured");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [urlReady, setUrlReady] = useState(false);
+
+  const selectCategory = (category: string) => {
+    setSelectedCategory(category);
+    setCurrentPage(1);
+  };
+  const selectStone = (stone: string) => {
+    setSelectedStone(stone);
+    setCurrentPage(1);
+  };
+  const selectMetal = (metal: string) => {
+    setSelectedMetal(metal);
+    setCurrentPage(1);
+  };
+  const changeSearch = (query: string) => {
+    setSearchQuery(query);
+    setCurrentPage(1);
+  };
+  const changeSort = (sort: string) => {
+    setSortBy(sort);
+    setCurrentPage(1);
+  };
 
   // Compute category counts
   const categoryCounts = useMemo(() => {
@@ -112,36 +169,41 @@ export default function ShopPage() {
     return list;
   }, [filteredProducts, sortBy]);
 
-  // Read category from URL parameter on initial mount (e.g. /shop?category=Earrings)
+  // Restore category + page from the URL so browser back keeps the shop page.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get("category");
-    if (cat) {
-      const validCategories = ["Rings", "Earrings", "Necklaces", "Bracelets", "Bangles"];
-      const matched = validCategories.find(
-        (c) => c.toLowerCase() === cat.trim().toLowerCase()
-      );
-      if (matched) {
-        setSelectedCategory(matched);
-      }
+    const { category, page } = readShopUrlState();
+    if (category) {
+      setSelectedCategory(category);
     }
+    if (page > 1) {
+      setCurrentPage(page);
+    }
+    setUrlReady(true);
   }, []);
 
-  // Reset to page 1 on filter or search change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedCategory, selectedStone, selectedMetal, searchQuery, sortBy]);
-
   // Pagination calculation
-  const totalPages = Math.ceil(sortedProducts.length / ITEMS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
   const paginatedProducts = useMemo(() => {
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const start = (safePage - 1) * ITEMS_PER_PAGE;
     return sortedProducts.slice(start, start + ITEMS_PER_PAGE);
-  }, [sortedProducts, currentPage]);
+  }, [sortedProducts, safePage]);
+
+  useEffect(() => {
+    if (currentPage !== safePage) {
+      setCurrentPage(safePage);
+    }
+  }, [currentPage, safePage]);
+
+  // Keep the URL in sync so leaving a product page and pressing back returns here.
+  useEffect(() => {
+    if (!urlReady) return;
+    writeShopUrlState(selectedCategory, safePage);
+  }, [urlReady, selectedCategory, safePage]);
 
   const handlePageChange = (newPage: number) => {
-    setCurrentPage(newPage);
+    const next = Math.min(Math.max(1, newPage), totalPages);
+    setCurrentPage(next);
     if (gridRef.current) {
       gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -198,15 +260,15 @@ export default function ShopPage() {
         {/* Collection Filter & Search Toolbar */}
         <ShopFilters
           selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+          onSelectCategory={selectCategory}
           selectedStone={selectedStone}
-          onSelectStone={setSelectedStone}
+          onSelectStone={selectStone}
           selectedMetal={selectedMetal}
-          onSelectMetal={setSelectedMetal}
+          onSelectMetal={selectMetal}
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+          onSearchChange={changeSearch}
           sortBy={sortBy}
-          onSortChange={setSortBy}
+          onSortChange={changeSort}
           totalResults={sortedProducts.length}
           categoryCounts={categoryCounts}
           onClearAll={handleClearAll}
@@ -238,8 +300,8 @@ export default function ShopPage() {
                   >
                     <button
                       type="button"
-                      onClick={() => handlePageChange(currentPage - 1)}
-                      disabled={currentPage === 1}
+                      onClick={() => handlePageChange(safePage - 1)}
+                      disabled={safePage === 1}
                       className="shop-page-btn"
                       aria-label="Previous page"
                     >
@@ -251,13 +313,13 @@ export default function ShopPage() {
                         // Only show adjacent pages if total pages > 8
                         if (
                           totalPages > 8 &&
-                          Math.abs(page - currentPage) > 2 &&
+                          Math.abs(page - safePage) > 2 &&
                           page !== 1 &&
                           page !== totalPages
                         ) {
                           if (
-                            page === currentPage - 3 ||
-                            page === currentPage + 3
+                            page === safePage - 3 ||
+                            page === safePage + 3
                           ) {
                             return (
                               <span
@@ -277,9 +339,9 @@ export default function ShopPage() {
                             type="button"
                             onClick={() => handlePageChange(page)}
                             className={`shop-page-btn ${
-                              currentPage === page ? "is-active" : ""
+                              safePage === page ? "is-active" : ""
                             }`}
-                            aria-current={currentPage === page ? "page" : undefined}
+                            aria-current={safePage === page ? "page" : undefined}
                             aria-label={`Page ${page}`}
                           >
                             {page}
@@ -290,8 +352,8 @@ export default function ShopPage() {
 
                     <button
                       type="button"
-                      onClick={() => handlePageChange(currentPage + 1)}
-                      disabled={currentPage === totalPages}
+                      onClick={() => handlePageChange(safePage + 1)}
+                      disabled={safePage === totalPages}
                       className="shop-page-btn"
                       aria-label="Next page"
                     >
@@ -306,8 +368,8 @@ export default function ShopPage() {
                   >
                     <button
                       type="button"
-                      onClick={() => handlePageChange(currentPage - 1)}
-                      disabled={currentPage === 1}
+                      onClick={() => handlePageChange(safePage - 1)}
+                      disabled={safePage === 1}
                       className="shop-page-btn shop-page-btn--arrow"
                       aria-label="Previous page"
                     >
@@ -315,13 +377,13 @@ export default function ShopPage() {
                     </button>
 
                     <span className="shop-pagination__mobile-indicator">
-                      Page <strong>{currentPage}</strong> of {totalPages}
+                      Page <strong>{safePage}</strong> of {totalPages}
                     </span>
 
                     <button
                       type="button"
-                      onClick={() => handlePageChange(currentPage + 1)}
-                      disabled={currentPage === totalPages}
+                      onClick={() => handlePageChange(safePage + 1)}
+                      disabled={safePage === totalPages}
                       className="shop-page-btn shop-page-btn--arrow"
                       aria-label="Next page"
                     >

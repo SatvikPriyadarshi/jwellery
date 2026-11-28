@@ -11,7 +11,7 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
-  category: "Rings" | "Earrings" | "Necklaces" | "Bracelets" | "Bangles" | "Brooches";
+  category: "Rings" | "Earrings" | "Necklaces" | "Pendants" | "Bracelets" | "Bangles" | "Brooches";
   image: string;
   gallery: string[];
   shortDescription: string;
@@ -659,24 +659,6 @@ export const PRODUCTS: Product[] = [
     "name": "Bracelet 36",
     "category": "Bracelets",
     "image": "/images/shop-catalogue-v2/bracelet-036.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished bracelet from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "line"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-brac-037",
-    "slug": "bracelet-037",
-    "name": "Bracelet 37",
-    "category": "Bracelets",
-    "image": "/images/shop-catalogue-v2/bracelet-037.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished bracelet from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
@@ -2004,24 +1986,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-ring-006",
-    "slug": "ring-006",
-    "name": "Ring 06",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-006.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-ring-007",
     "slug": "ring-007",
     "name": "Ring 07",
@@ -2076,24 +2040,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-ring-010",
-    "slug": "ring-010",
-    "name": "Ring 10",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-010.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-ring-011",
     "slug": "ring-011",
     "name": "Ring 11",
@@ -2135,24 +2081,6 @@ export const PRODUCTS: Product[] = [
     "name": "Ring 13",
     "category": "Rings",
     "image": "/images/shop-catalogue-v2/ring-013.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-ring-014",
-    "slug": "ring-014",
-    "name": "Ring 14",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-014.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
@@ -2616,24 +2544,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-ring-040",
-    "slug": "ring-040",
-    "name": "Ring 40",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-040.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-ring-041",
     "slug": "ring-041",
     "name": "Ring 41",
@@ -2729,24 +2639,6 @@ export const PRODUCTS: Product[] = [
     "name": "Ring 46",
     "category": "Rings",
     "image": "/images/shop-catalogue-v2/ring-046.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-ring-047",
-    "slug": "ring-047",
-    "name": "Ring 47",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-047.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
@@ -3588,24 +3480,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-earr-027",
-    "slug": "earrings-027",
-    "name": "Earrings 27",
-    "category": "Earrings",
-    "image": "/images/shop-catalogue-v2/earrings-027.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished pair of earrings from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "stud"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-earr-028",
     "slug": "earrings-028",
     "name": "Earrings 28",
@@ -3879,14 +3753,14 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-010",
     "slug": "necklace-010",
     "name": "Necklace 10",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/necklace-010.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
       "visibleStone": "",
       "apparentMetalColor": "",
-      "design": "necklace"
+      "design": "pendant"
     },
     "price": null,
     "priceLabel": "Contact for Pricing",
@@ -3915,14 +3789,14 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-012",
     "slug": "necklace-012",
     "name": "Necklace 12",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/necklace-012.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
       "visibleStone": "",
       "apparentMetalColor": "",
-      "design": "necklace"
+      "design": "pendant"
     },
     "price": null,
     "priceLabel": "Contact for Pricing",
@@ -4455,7 +4329,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-042",
     "slug": "pendant-necklace-001",
     "name": "Pendant Necklace 01",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-001.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4473,7 +4347,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-043",
     "slug": "pendant-necklace-002",
     "name": "Pendant Necklace 02",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-002.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4491,7 +4365,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-044",
     "slug": "pendant-necklace-003",
     "name": "Pendant Necklace 03",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-003.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4509,7 +4383,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-045",
     "slug": "pendant-necklace-004",
     "name": "Pendant Necklace 04",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-004.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4527,7 +4401,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-046",
     "slug": "pendant-necklace-005",
     "name": "Pendant Necklace 05",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-005.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4545,7 +4419,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-047",
     "slug": "pendant-necklace-006",
     "name": "Pendant Necklace 06",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-006.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4563,7 +4437,7 @@ export const PRODUCTS: Product[] = [
     "id": "uni-neck-048",
     "slug": "pendant-necklace-007",
     "name": "Pendant Necklace 07",
-    "category": "Necklaces",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/pendant-necklace-007.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
@@ -4901,6 +4775,42 @@ export const PRODUCTS: Product[] = [
     "featured": false,
     "identificationConfidence": "high"
   },
+  {
+    "id": "uni-broo-016",
+    "slug": "brooch-016",
+    "name": "Brooch 16",
+    "category": "Brooches",
+    "image": "/images/shop-catalogue-v2/brooch-016.jpg",
+    "gallery": [],
+    "shortDescription": "A hand-finished brooch from the Uni atelier, prepared for private viewing.",
+    "visualAttributes": {
+      "visibleStone": "",
+      "apparentMetalColor": "",
+      "design": "brooch"
+    },
+    "price": null,
+    "priceLabel": "Contact for Pricing",
+    "featured": false,
+    "identificationConfidence": "high"
+  },
+  {
+    "id": "uni-broo-017",
+    "slug": "brooch-017",
+    "name": "Brooch 17",
+    "category": "Brooches",
+    "image": "/images/shop-catalogue-v2/brooch-017.jpg",
+    "gallery": [],
+    "shortDescription": "A hand-finished brooch from the Uni atelier, prepared for private viewing.",
+    "visualAttributes": {
+      "visibleStone": "",
+      "apparentMetalColor": "",
+      "design": "brooch"
+    },
+    "price": null,
+    "priceLabel": "Contact for Pricing",
+    "featured": false,
+    "identificationConfidence": "high"
+  },
 ];
 
 export const CATEGORIES = [
@@ -4908,6 +4818,7 @@ export const CATEGORIES = [
   "Rings",
   "Earrings",
   "Necklaces",
+  "Pendants",
   "Bracelets",
   "Bangles",
   "Brooches",
