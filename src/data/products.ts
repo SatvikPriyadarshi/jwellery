@@ -3714,24 +3714,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-earr-034",
-    "slug": "button-earrings-002",
-    "name": "Button Earrings 02",
-    "category": "Earrings",
-    "image": "/images/shop-catalogue-v2/button-earrings-002.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished pair of earrings from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "button"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": true,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-neck-001",
     "slug": "necklace-001",
     "name": "Necklace 01",
