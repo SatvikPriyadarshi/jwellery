@@ -2436,24 +2436,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-ring-034",
-    "slug": "ring-034",
-    "name": "Ring 34",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-034.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-ring-035",
     "slug": "ring-035",
     "name": "Ring 35",
@@ -2585,42 +2567,6 @@ export const PRODUCTS: Product[] = [
     "name": "Ring 43",
     "category": "Rings",
     "image": "/images/shop-catalogue-v2/ring-043.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-ring-044",
-    "slug": "ring-044",
-    "name": "Ring 44",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-044.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "ring"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-ring-045",
-    "slug": "ring-045",
-    "name": "Ring 45",
-    "category": "Rings",
-    "image": "/images/shop-catalogue-v2/ring-045.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
@@ -4380,24 +4326,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-neck-045",
-    "slug": "pendant-necklace-004",
-    "name": "Pendant Necklace 04",
-    "category": "Pendants",
-    "image": "/images/shop-catalogue-v2/pendant-necklace-004.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished necklace from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "pendant"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-neck-046",
     "slug": "pendant-necklace-005",
     "name": "Pendant Necklace 05",
@@ -4632,42 +4560,6 @@ export const PRODUCTS: Product[] = [
     "identificationConfidence": "high"
   },
   {
-    "id": "uni-broo-008",
-    "slug": "brooch-008",
-    "name": "Brooch 08",
-    "category": "Brooches",
-    "image": "/images/shop-catalogue-v2/brooch-008.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished brooch from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "brooch"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-broo-009",
-    "slug": "brooch-009",
-    "name": "Brooch 09",
-    "category": "Brooches",
-    "image": "/images/shop-catalogue-v2/brooch-009.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished brooch from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "brooch"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
     "id": "uni-broo-010",
     "slug": "brooch-010",
     "name": "Brooch 10",
@@ -4810,7 +4702,7 @@ export const PRODUCTS: Product[] = [
     "priceLabel": "Contact for Pricing",
     "featured": false,
     "identificationConfidence": "high"
-  },
+  }
 ];
 
 export const CATEGORIES = [
