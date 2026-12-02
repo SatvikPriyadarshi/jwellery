@@ -2817,14 +2817,14 @@ export const PRODUCTS: Product[] = [
     "id": "uni-ring-060",
     "slug": "ring-060",
     "name": "Ring 60",
-    "category": "Rings",
+    "category": "Pendants",
     "image": "/images/shop-catalogue-v2/ring-060.jpg",
     "gallery": [],
-    "shortDescription": "A hand-finished ring from the Uni atelier, prepared for private viewing.",
+    "shortDescription": "A hand-finished pendant from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
       "visibleStone": "",
       "apparentMetalColor": "",
-      "design": "ring"
+      "design": "pendant"
     },
     "price": null,
     "priceLabel": "Contact for Pricing",
@@ -3215,24 +3215,6 @@ export const PRODUCTS: Product[] = [
     "name": "Earrings 15",
     "category": "Earrings",
     "image": "/images/shop-catalogue-v2/earrings-015.jpg",
-    "gallery": [],
-    "shortDescription": "A hand-finished pair of earrings from the Uni atelier, prepared for private viewing.",
-    "visualAttributes": {
-      "visibleStone": "",
-      "apparentMetalColor": "",
-      "design": "stud"
-    },
-    "price": null,
-    "priceLabel": "Contact for Pricing",
-    "featured": false,
-    "identificationConfidence": "high"
-  },
-  {
-    "id": "uni-earr-016",
-    "slug": "earrings-016",
-    "name": "Earrings 16",
-    "category": "Earrings",
-    "image": "/images/shop-catalogue-v2/earrings-016.jpg",
     "gallery": [],
     "shortDescription": "A hand-finished pair of earrings from the Uni atelier, prepared for private viewing.",
     "visualAttributes": {
